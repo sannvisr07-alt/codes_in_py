@@ -1,0 +1,22 @@
+size = 10
+table = [None] * size
+
+
+def insert(key):
+    index = key % size
+    for i in range(size):
+        pos = (index + i) % size
+        if table[pos] is None:
+            table[pos] = key
+            print(key, "inserted at index", pos)
+            return
+    print("Table is full")
+
+
+n = int(input("How many elements? "))
+for _ in range(n):
+    insert(int(input("Enter element: ")))
+
+print("\nHash Table:")
+for i in range(size):
+    print(i, ":", table[i] if table[i] is not None else "empty")
